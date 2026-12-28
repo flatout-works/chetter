@@ -38,6 +38,18 @@ autonomous AI development tasks.
 
 Detailed per-day history of everything that went into this release is below.
 
+## 2026-12-27
+
+### Fixed
+
+- Patched Go dependencies and the static Docker CLI in the server and runner
+  images to clear reported vulnerability findings: `github.com/go-jose/go-jose/v4`
+  v4.1.4 → v4.1.9, `golang.org/x/text` v0.40.0 → v0.45.0, and `golang.org/x/net`
+  v0.58.0 → v0.65.0 in the runner (with the accompanying `x/sys`, `x/term`, and
+  `x/tools` bumps). The runner's pinned static docker CLI was updated from
+  29.7.2 (built with Go 1.26.5, the source of its stdlib findings) to 29.10.2
+  (built with Go 1.27.5), clearing the remaining standard-library findings.
+
 ## 2026-10-20
 
 ### Documentation
